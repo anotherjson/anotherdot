@@ -27,12 +27,12 @@ Edit live in `~/.claude/` (so Claude Code picks up changes immediately), then
 |------|------------|
 | `CLAUDE.md` | Global conventions injected into every Claude Code session |
 | `settings.json` | Env vars, tool permissions (allow/deny), hook registration, status line, MCP servers — committed |
-| `settings.local.json` | Machine-specific overrides — gitignored (`.gitignore` excludes `claude/settings.local.json`) |
+| `settings.local.json` | Machine-specific overrides — untracked and gitignored; `claude-deploy` copies it only if present |
 | `statusline-command.sh` | Custom shell script that renders the status line |
 | `starship.toml` | Starship config used by the status line script |
 | `agents/` | Subagent personas (`.md` files; the filename is the agent name) |
 | `hooks/` | Shell scripts wired to Claude Code lifecycle events via `settings.json` |
-| `skills/` | Custom slash commands — each in `<name>/SKILL.md` |
+| `skills/` | Custom slash commands — each in `<name>/SKILL.md`. `skills/synced/` and `skills/.trash/` in `~/.claude/` are Claude Code's own and are excluded from pull/diff/status |
 
 ## Adding things
 
@@ -60,3 +60,19 @@ trigger description; body is the instruction set. Invoked as
 
 Existing hook: `hooks/block-sensitive-files.sh` — refuses Write/Edit on
 `*.env`, `*credentials*`, `*secret*`, `*.pem`, `*.key`.
+
+## Deliberately not versioned
+
+This repo is public, so only portable, impersonal config lives here. The rest of
+`~/.claude/` stays on the machine:
+
+| Path | Why |
+|------|-----|
+| `projects/*/memory/` | Auto-memory notes: personal infra, accounts, project context |
+| `projects/*/*.jsonl`, `history.jsonl`, `sessions/`, `shell-snapshots/` | Transcripts and runtime state |
+| `.credentials.json` | Auth tokens (also in `.gitignore`) |
+| `skills/synced/`, `skills/.trash/`, `plugins/` | Claude Code manages these itself |
+| `~/.claude.json` | Caches, feature flags, onboarding state |
+
+The deploy/pull recipes copy named paths rather than the whole directory, so none
+of the above can leak in by accident.
