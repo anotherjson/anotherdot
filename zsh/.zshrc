@@ -3,14 +3,13 @@ HISTFILE=~/.histfile
 HISTSIZE=1000
 SAVEHIST=1000
 setopt autocd beep extendedglob nomatch notify
-bindkey -v
 # End of lines configured by zsh-newuser-install
 
 # If you come from bash you might have to change your $PATH.
 export PATH=$HOME/bin:$HOME/.local/bin:/usr/local/bin:$PATH
 
 # Completion: Oh My Zsh when installed (runs its own compinit), bare compinit otherwise.
-if [[ -d "$HOME/.oh-my-zsh" ]]; then
+if [[ -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
     export ZSH="$HOME/.oh-my-zsh"
     ZSH_THEME="ys"   # fallback prompt only; starship overrides it when present
     plugins=(
@@ -28,6 +27,9 @@ else
     autoload -Uz compinit
     compinit
 fi
+
+# vi mode. Must come after OMZ, whose key-bindings lib resets the keymap to emacs.
+bindkey -v
 
 # Case-insensitive completion on both branches (overrides OMZ's default matcher,
 # which also adds substring fallbacks). Case only; - and _ stay distinct.
