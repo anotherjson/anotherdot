@@ -10,7 +10,7 @@ claude-deploy:
     @mkdir -p "{{claude_live}}/agents" "{{claude_live}}/hooks" "{{claude_live}}/skills"
     @cp "{{claude_repo}}/CLAUDE.md" "{{claude_live}}/CLAUDE.md"
     @cp "{{claude_repo}}/settings.json" "{{claude_live}}/settings.json"
-    @cp "{{claude_repo}}/settings.local.json" "{{claude_live}}/settings.local.json"
+    @if [ -f "{{claude_repo}}/settings.local.json" ]; then cp "{{claude_repo}}/settings.local.json" "{{claude_live}}/settings.local.json"; fi
     @cp "{{claude_repo}}/statusline-command.sh" "{{claude_live}}/statusline-command.sh"
     @cp "{{claude_repo}}/starship.toml" "{{claude_live}}/starship.toml"
     @cp "{{claude_repo}}"/agents/*.md "{{claude_live}}/agents/"
@@ -40,8 +40,9 @@ claude-pull:
     if ((${#agents[@]})); then cp "${agents[@]}" "{{claude_repo}}/agents/"; fi
     hooks=("{{claude_live}}"/hooks/*.sh)
     if ((${#hooks[@]})); then cp "${hooks[@]}" "{{claude_repo}}/hooks/"; fi
-    skills=("{{claude_live}}"/skills/*)
-    if ((${#skills[@]})); then cp -r "${skills[@]}" "{{claude_repo}}/skills/"; fi
+    # Only dirs with a SKILL.md are ours; skills/synced and skills/.trash belong to Claude Code.
+    skills=("{{claude_live}}"/skills/*/SKILL.md)
+    if ((${#skills[@]})); then cp -r "${skills[@]%/SKILL.md}" "{{claude_repo}}/skills/"; fi
     echo "claude config pulled into repo"
 
 # Show full diff between repo and live configs
@@ -53,7 +54,7 @@ claude-diff:
     @diff -ru "{{claude_repo}}/starship.toml" "{{claude_live}}/starship.toml" || true
     @diff -ru "{{claude_repo}}/agents" "{{claude_live}}/agents" || true
     @diff -ru "{{claude_repo}}/hooks" "{{claude_live}}/hooks" 2>/dev/null || true
-    @diff -ru "{{claude_repo}}/skills" "{{claude_live}}/skills" 2>/dev/null || true
+    @diff -ru -x synced -x .trash "{{claude_repo}}/skills" "{{claude_live}}/skills" 2>/dev/null || true
 
 # Quick summary of what differs
 claude-status:
@@ -76,7 +77,7 @@ claude-status:
         echo "$hooks_diff" | while read -r line; do echo "changed: hooks/ — $line"; done
         changed=1
     fi
-    skills_diff=$(diff -rq "{{claude_repo}}/skills" "{{claude_live}}/skills" 2>/dev/null) || true
+    skills_diff=$(diff -rq -x synced -x .trash "{{claude_repo}}/skills" "{{claude_live}}/skills" 2>/dev/null) || true
     if [ -n "$skills_diff" ]; then
         echo "$skills_diff" | while read -r line; do echo "changed: skills/ — $line"; done
         changed=1
