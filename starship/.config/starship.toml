@@ -11,7 +11,6 @@ $git_state\
 $git_status\
 $shlvl\
 $shell\
-$env_var\
 $jobs\
 $line_break\
 $character"""
@@ -41,7 +40,6 @@ $elixir\
 $elm\
 $erlang\
 $fennel\
-$golang\
 $guix_shell\
 $haskell\
 $haxe\
@@ -52,11 +50,9 @@ $kotlin\
 $gradle\
 $lua\
 $nim\
-$nodejs\
 $ocaml\
 $opa\
 $perl\
-$php\
 $pulumi\
 $purescript\
 $python\
@@ -64,7 +60,6 @@ $raku\
 $rlang\
 $red\
 $ruby\
-$rust\
 $scala\
 $solidity\
 $swift\
@@ -186,11 +181,11 @@ format = "[ $path]($style)[$read_only]($read_only_style)"
 
 [git_state]
 style = "color_yellow"
-format = "[ $branch ]($style)"
+format = "[ $state( $progress_current/$progress_total) ]($style)"
 
 [git_status]
 style = "bold color_blue"
-format = "([⎪$ahead_behind$staged$modified$untracked$renamed$deleted$conflicted$stashed⎥]($style))"
+format = "([⎪$ahead_behind$staged$modified$untracked$renamed$deleted$conflicted$stashed⎪]($style))"
 conflicted = "[◪◦](italic color_magenta)"
 ahead = "[▴│[${count}](bold white)│](italic color_green)"
 behind = "[▿│[${count}](bold white)│](italic color_red)"
@@ -210,13 +205,6 @@ symbol = "[](bold italic color_blue)"
 [git_commit]
 style = "color_yellow"
 tag_symbol = '  '
-
-[git_metrics]
-format = '([▴$added]($added_style))([▿$deleted]($deleted_style))'
-added_style = 'italic dimmed color_green'
-deleted_style = 'italic dimmed color_red'
-ignore_submodules = true
-disabled = false
 
 [sudo]
 format = "[ $symbol]($style)"
@@ -269,7 +257,7 @@ threshold = 100
 style = "italic dimmed color_green"
 
 [python]
-format = " [py](italic) [${symbol}${version}:${virtualenv}]($style)"
+format = " [py](italic) [${symbol}${version}(:${virtualenv})]($style)"
 version_format = "${raw}"
 style = "bold color_yellow"
 symbol = " "
@@ -419,6 +407,9 @@ Windows = "󰍲 "
 
 [package]
 symbol = "󰏗 "
+format = " [pkg](italic) [${symbol}${version}]($style)"
+version_format = "${raw}"
+style = "bold color_yellow"
 
 [perl]
 symbol = " "
@@ -440,6 +431,9 @@ symbol = " "
 
 [rust]
 symbol = "󱘗 "
+format = " [rs](italic) [${symbol}${version}]($style)"
+version_format = "${raw}"
+style = "bold color_yellow"
 
 [scala]
 symbol = " "
