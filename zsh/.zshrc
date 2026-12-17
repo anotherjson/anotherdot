@@ -13,6 +13,7 @@ if [[ -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
     export ZSH="$HOME/.oh-my-zsh"
     ZSH_THEME="ys"   # fallback prompt only; starship overrides it when present
     plugins=(
+        vi-mode   # first: sets vi mode before later plugins bind keys into main
         git
         charm
         fzf
@@ -24,12 +25,10 @@ if [[ -f "$HOME/.oh-my-zsh/oh-my-zsh.sh" ]]; then
     )
     source "$ZSH/oh-my-zsh.sh"
 else
+    bindkey -v   # before compinit so its ^X completion chords land in viins
     autoload -Uz compinit
     compinit
 fi
-
-# vi mode. Must come after OMZ, whose key-bindings lib resets the keymap to emacs.
-bindkey -v
 
 # Case-insensitive completion on both branches (overrides OMZ's default matcher,
 # which also adds substring fallbacks). Case only; - and _ stay distinct.
