@@ -51,7 +51,7 @@ symbol = "[](bold italic color_blue)"
 
 [git_status]
 style = "bold color_blue"
-format = "([⎪$ahead_behind$staged$modified$untracked$renamed$deleted$conflicted$stashed⎥]($style))"
+format = "([⎪$ahead_behind$staged$modified$untracked$renamed$deleted$conflicted$stashed⎪]($style))"
 conflicted = "[◪◦](italic color_magenta)"
 ahead = "[▴│[${count}](bold white)│](italic color_green)"
 behind = "[▿│[${count}](bold white)│](italic color_red)"
