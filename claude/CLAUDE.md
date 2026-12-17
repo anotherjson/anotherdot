@@ -5,6 +5,8 @@
 - IMPORTANT: Use `uv run` for all Python execution, never global python or pip
 - IMPORTANT: Use `yay` for **all** package operations — install, remove, query, search, file-owns. Never bare `pacman`, not even for read-only queries like `-Q` / `-Si` / `-F`. yay accepts the same flags and wraps pacman. Use `sudo pacman` only if explicitly asked.
 - Use `git switch -c <branch>` to create branches, `git switch <branch>` to change
+- IMPORTANT: In any existing repo, never commit to or push `main`, however small the change. Create a worktree and branch (`git worktree add ../<repo>.<branch> -b <branch> main`), commit there, push the branch, and open a PR. Only a brand-new repo may start on main.
+- Exception: `~/.dotfiles`. Deploy and testing read from the main checkout, so work on a branch inside the main worktree there (`git switch -c`), still via PR.
 - This is Arch Linux with zsh
 
 ## Code Style
