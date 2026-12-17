@@ -204,6 +204,7 @@ symbol = "[](bold italic color_blue)"
 
 [git_commit]
 style = "color_yellow"
+format = '[\($hash$tag\)]($style)'
 tag_symbol = '  '
 
 [sudo]
@@ -223,7 +224,7 @@ format = "[$localipv4](dimmed color_yellow)"
 disabled = false
 
 [cmd_duration]
-format = "[◄ $duration ](italic color_fg)"
+format = "[ ◄ $duration](italic color_fg)"
 
 [time]
 disabled = false
@@ -354,6 +355,9 @@ symbol = " "
 
 [nodejs]
 symbol = " "
+format = " [js](italic) [${symbol}${version}]($style)"
+version_format = "${raw}"
+style = "bold color_yellow"
 
 [ocaml]
 symbol = " "
