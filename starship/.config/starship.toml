@@ -78,7 +78,6 @@ $pixi\
 $meson\
 $spack\
 $aws\
-$gcloud\
 $openstack\
 $azure\
 $crystal\
@@ -319,9 +318,6 @@ symbol = " "
 
 [fossil_branch]
 symbol = " "
-
-[gcloud]
-symbol = "  "
 
 [golang]
 symbol = " "
