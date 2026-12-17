@@ -174,7 +174,7 @@ format = '[ $user⎪](bold $style)'
 home_symbol = "⌂"
 read_only = " 󰌾"
 style = "color_purple"
-format = "[ $path ]($style)[$read_only]($read_only_style)"
+format = "[ $path]($style)[$read_only]($read_only_style)"
 # truncation_length = 3
 # truncation_symbol = "…/"
 
@@ -225,7 +225,7 @@ symbol = "⋈┈"
 disabled = false
 
 [jobs]
-format = "[$symbol$number]($style) "
+format = " [$symbol$number]($style)"
 style = "color_white"
 symbol = "[▶](color_blue italic)"
 
