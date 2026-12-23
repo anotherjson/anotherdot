@@ -40,7 +40,14 @@ export EDITOR=nvim
 alias vim="nvim"
 alias e="$EDITOR"
 alias ls="eza -alhmu --group-directories-first --total-size --git --git-repos"
-alias yaysuy="yay -Suy"
+# yay: pin builds to Arch's Python so AUR scripts using `env python3`
+# get the setuptools distutils shim instead of the pyenv interpreter
+alias yaysuy="PYENV_VERSION=system yay -Suy"
+alias yays="PYENV_VERSION=system yay -S"
+alias yayss="yay -Ss"
+alias yayqi="yay -Qi"
+alias yayr="yay -Rns"
+alias yayc="yay -Sc"
 alias dots="just --justfile ~/.dotfiles/justfile --working-directory ~/.dotfiles"
 alias news="arch-update -n"
 
