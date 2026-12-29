@@ -1,0 +1,19 @@
+{
+  "bash-language-server": "5.8.1",
+  "beautysh": "6.4.3",
+  "black": "26.12.0",
+  "debugpy": "1.8.23",
+  "eslint_d": "15.1.2",
+  "lua-language-server": "3.19.4",
+  "prettier": "3.10.3",
+  "pylint": "4.2.1",
+  "python-lsp-server": "1.15.0",
+  "selene": "0.33.0",
+  "shellcheck": "v0.11.0",
+  "sqlfluff": "4.6.1",
+  "sqlfmt": "0.32.0",
+  "stylua": "v2.7.0",
+  "svelte-language-server": "0.19.3",
+  "typescript-language-server": "6.1.0",
+  "xmlformatter": "0.2.9"
+}

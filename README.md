@@ -83,6 +83,10 @@ dots restow <pkg>    # unstow + stow (after package changes)
 dots unstow <pkg>    # remove the symlinks
 dots stow-bundle     # stow every package for the given type
 dots deploy          # stow-bundle + host-init + (production: claude + firefox)
+dots update          # arch-update, then nvim plugins/parsers/mason tools
+dots update-nvim     # nvim side only; rewrites lazy-lock.json + mason-lock.json
+dots update-pr       # branch + commit + PR for the lockfile changes
+dots clean           # prune plugins/tools dropped from the nvim config
 ```
 
 ## Firefox config

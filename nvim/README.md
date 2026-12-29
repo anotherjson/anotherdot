@@ -39,11 +39,13 @@ After adding, run `:Lazy sync` to install.
 Servers and CLI tools are managed by [`mason.nvim`] via
 `plugins/lsp/mason.lua`:
 
-- **LSP servers** (`mason-lspconfig.ensure_installed`): `lua_ls`, `pylsp`,
-  `bashls`, `ts_ls`, `svelte`
-- **Formatters/linters** (`mason-tool-installer`): `prettier`, `stylua`,
-  `black`, `pylint`, `debugpy`, `selene`, `sqlfmt`, `sqlfluff`, `eslint_d`,
-  `xmlformatter`, `beautysh`, `shellcheck`
+- **LSP servers**: `lua_ls`, `pylsp`, `bashls`, `ts_ls`, `svelte`
+- **Formatters/linters**: `prettier`, `stylua`, `black`, `pylint`, `debugpy`,
+  `selene`, `sqlfmt`, `sqlfluff`, `eslint_d`, `xmlformatter`, `beautysh`,
+  `shellcheck`
+
+Both lists live in `mason-tool-installer.ensure_installed`. Installed versions
+are recorded in `mason-lock.json`, rewritten by `dots update-nvim`.
 
 Add a server: append to `ensure_installed` in `mason.lua`, then add the
 matching `lspconfig` setup block in `nvim-lspconfig.lua`.
