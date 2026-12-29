@@ -132,9 +132,9 @@ update-system:
 
 # Update nvim plugins, parsers and mason tools; refresh mason-lock.json
 update-nvim:
-    nvim --headless "+Lazy! update" +qa!
-    nvim --headless "+lua require('nvim-treesitter').update(nil, { summary = true }):wait(300000)" +qa!
-    nvim --headless "+MasonUpdate" "+MasonToolsUpdateSync" +qa!
+    nvim --headless "+lua require('another-nvim.headless').lazy()" +qa!
+    nvim --headless "+lua require('another-nvim.headless').treesitter()" +qa!
+    nvim --headless "+lua require('another-nvim.headless').mason()" +qa!
     just dotfiles={{dotfiles}} _mason-lock
     git -C "{{dotfiles}}" --no-pager diff --stat -- nvim/.config/nvim/lazy-lock.json nvim/.config/nvim/mason-lock.json
 
@@ -162,7 +162,7 @@ update-pr:
     set -euo pipefail
     cd "{{dotfiles}}"
     locks=(nvim/.config/nvim/lazy-lock.json nvim/.config/nvim/mason-lock.json)
-    if git diff --quiet -- "${locks[@]}"; then
+    if git diff --quiet HEAD -- "${locks[@]}"; then
         echo "update-pr: lockfiles unchanged, nothing to do"
         exit 0
     fi
@@ -176,8 +176,9 @@ update-pr:
             | grep -E '^[<>] ' | cut -d' ' -f2 || true
     done | sort -u | sed 's/^/- /')
     prev=$(git branch --show-current)
-    branch="chore/deps-$(date +%F)"
+    branch="chore/deps-$(date +%F-%H%M)"
     git switch -c "$branch"
+    trap 'git switch -q "$prev"' EXIT
     git add -- "${locks[@]}"
     git commit -q -F - <<EOF
     chore(deps): update nvim plugin and mason pins
@@ -186,13 +187,11 @@ update-pr:
     EOF
     git push -u origin "$branch"
     gh pr create --fill
-    git switch "$prev"
-    echo "update-pr: opened PR from $branch, back on $prev"
+    echo "update-pr: opened PR from $branch"
 
 # Remove nvim plugins and mason tools dropped from the config
 clean:
-    nvim --headless "+Lazy! clean" +qa!
-    nvim --headless "+MasonToolsClean" "+lua vim.wait(60000, function() return not vim.iter(require('mason-registry').get_installed_packages()):any(function(p) return p:is_uninstalling() end) end)" +qa!
+    nvim --headless "+lua require('another-nvim.headless').clean()" +qa!
     just dotfiles={{dotfiles}} _mason-lock
 
 # ── Bootstrap ────────────────────────────────────────────────────
