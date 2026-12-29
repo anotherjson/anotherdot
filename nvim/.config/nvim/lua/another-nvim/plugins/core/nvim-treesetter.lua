@@ -10,6 +10,7 @@ local parsers = {
 	"go",
 	"javascript",
 	"typescript",
+	"tsx",
 	"sql",
 	"bash",
 	"c",
@@ -36,6 +37,7 @@ local parsers = {
 	"csv",
 	"dockerfile",
 	"terraform",
+	"just",
 
 	-- Other
 	"diff",
@@ -49,16 +51,18 @@ return {
 	build = ":TSUpdate",
 	config = function()
 		local ts = require("nvim-treesitter")
-		ts.setup({})
-		ts.install(parsers)
+		ts.install(parsers, { max_jobs = 4 })
 
-		-- Enable treesitter highlighting and indentation per buffer
+		-- Enable treesitter highlighting, and indentation where the language has indent queries
 		vim.api.nvim_create_autocmd("FileType", {
 			group = vim.api.nvim_create_augroup("another-nvim.treesitter", { clear = true }),
 			callback = function(ev)
 				local lang = vim.treesitter.language.get_lang(ev.match)
-				if lang and vim.treesitter.language.add(lang) then
-					vim.treesitter.start(ev.buf, lang)
+				if not (lang and vim.treesitter.language.add(lang)) then
+					return
+				end
+				vim.treesitter.start(ev.buf, lang)
+				if vim.treesitter.query.get(lang, "indents") then
 					vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
 				end
 			end,
