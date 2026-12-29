@@ -368,10 +368,7 @@ deploy type="base": (_preflight type)
             ;;
     esac
 
-# Enable TTY1 autologin so Hyprland can launch directly via ~/.zlogin
-# without a TTY login prompt. Skipped if a display manager is already
-# enabled (sddm/gdm/greetd/ly/lightdm) — DM handles the boot path and
-# autologin would race with it.
+# Enable TTY1 autologin for Hyprland (skipped when a display manager is enabled)
 enable-tty-autologin:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -478,10 +475,7 @@ harden-sshd:
     fi
     echo "harden-sshd: wrote $drop, sshd reloaded, PasswordAuthentication no confirmed"
 
-# First-time setup. Runs preflight → install-deps → deploy, then
-# system-level activation: chsh to zsh, enable udisks2, configure TTY1
-# autologin (no-DM hosts), harden sshd (if active). sudo cache is primed
-# at start and refreshed after install-deps to minimize prompts.
+# First-time setup: install-deps, deploy, then system-level activation
 bootstrap type="base": (_preflight type) (install-deps type) (deploy type)
     @echo ''
     @echo 'Priming sudo cache (you may be prompted once)...'
