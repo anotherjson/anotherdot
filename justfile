@@ -482,8 +482,6 @@ bootstrap type="base": (_preflight type) (install-deps type) (deploy type)
     @sudo -v
     @echo 'Setting login shell to zsh...'
     @sudo chsh -s "$(command -v zsh)" "$USER"
-    @echo 'Refreshing sudo cache after long-running install-deps...'
-    @sudo -v
     @echo 'Enabling udisks2 (system service that udiskie listens to for automount)...'
     @sudo systemctl enable --now udisks2
     @just enable-tty-autologin
