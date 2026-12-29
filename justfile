@@ -124,6 +124,77 @@ restow package:
         hypr|waybar) just host-init ;;
     esac
 
+# ── Updates ─────────────────────────────────────────────────────
+
+# Full system update via arch-update
+update-system:
+    PYENV_VERSION=system arch-update
+
+# Update nvim plugins, parsers and mason tools; refresh mason-lock.json
+update-nvim:
+    nvim --headless "+Lazy! update" +qa!
+    nvim --headless "+lua require('nvim-treesitter').update(nil, { summary = true }):wait(300000)" +qa!
+    nvim --headless "+MasonUpdate" "+MasonToolsUpdateSync" +qa!
+    just dotfiles={{dotfiles}} _mason-lock
+    git -C "{{dotfiles}}" --no-pager diff --stat -- nvim/.config/nvim/lazy-lock.json nvim/.config/nvim/mason-lock.json
+
+# Write mason-lock.json from mason's install receipts
+_mason-lock:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    pkgs="${XDG_DATA_HOME:-{{home}}/.local/share}/nvim/mason/packages"
+    out="{{dotfiles}}/nvim/.config/nvim/mason-lock.json"
+    find "$pkgs" -mindepth 2 -maxdepth 2 -name mason-receipt.json -print0 \
+        | xargs -0 jq -s 'map({key: .name, value: (.source.id | sub("^.*@"; "") | sub("\\?.*$"; ""))})
+                          | sort_by(.key) | from_entries' > "$out"
+    echo "mason-lock: wrote $out"
+
+# System update, then nvim
+update:
+    #!/usr/bin/env bash
+    set -uo pipefail
+    just update-system || echo "update: arch-update exited $?, continuing with nvim"
+    just dotfiles={{dotfiles}} update-nvim
+
+# Branch, commit and open a PR for lockfile changes
+update-pr:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    cd "{{dotfiles}}"
+    locks=(nvim/.config/nvim/lazy-lock.json nvim/.config/nvim/mason-lock.json)
+    if git diff --quiet -- "${locks[@]}"; then
+        echo "update-pr: lockfiles unchanged, nothing to do"
+        exit 0
+    fi
+    if [ -n "$(git status --porcelain | grep -v -F -e "${locks[0]}" -e "${locks[1]}")" ]; then
+        echo "ERROR: working tree has changes beyond the lockfiles; commit or stash them first" >&2
+        exit 1
+    fi
+    body=$(for f in "${locks[@]}"; do
+        diff <(git show "HEAD:$f" | jq -r 'to_entries[] | "\(.key) \(.value|tostring)"') \
+             <(jq -r 'to_entries[] | "\(.key) \(.value|tostring)"' "$f") \
+            | grep -E '^[<>] ' | cut -d' ' -f2 || true
+    done | sort -u | sed 's/^/- /')
+    prev=$(git branch --show-current)
+    branch="chore/deps-$(date +%F)"
+    git switch -c "$branch"
+    git add -- "${locks[@]}"
+    git commit -q -F - <<EOF
+    chore(deps): update nvim plugin and mason pins
+
+    $body
+    EOF
+    git push -u origin "$branch"
+    gh pr create --fill
+    git switch "$prev"
+    echo "update-pr: opened PR from $branch, back on $prev"
+
+# Remove nvim plugins and mason tools dropped from the config
+clean:
+    nvim --headless "+Lazy! clean" +qa!
+    nvim --headless "+MasonToolsClean" "+lua vim.wait(60000, function() return not vim.iter(require('mason-registry').get_installed_packages()):any(function(p) return p:is_uninstalling() end) end)" +qa!
+    just dotfiles={{dotfiles}} _mason-lock
+
 # ── Bootstrap ────────────────────────────────────────────────────
 
 # git/just/yay must be installed manually before `just bootstrap` can
