@@ -24,10 +24,7 @@ return {
 			},
 		})
 
-		mason_lspconfig.setup({
-			-- auto-install configured servers (with lspconfig)
-			automatic_installation = true,
-		})
+		mason_lspconfig.setup()
 
 		mason_tool_installer.setup({
 			ensure_installed = {
