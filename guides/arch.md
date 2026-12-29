@@ -8,7 +8,6 @@ support tools nvim needs, then re-source your shell:
 
 ```zsh
 yay -Suy wget pyenv pyenv-virtualenv npm ripgrep fd fzf python-pip
-npm install -g tree-sitter-cli
 exec "$SHELL"
 pyenv virtualenv neovim
 ```

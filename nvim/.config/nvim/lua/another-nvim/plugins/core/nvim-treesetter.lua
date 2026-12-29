@@ -1,60 +1,67 @@
+local parsers = {
+	-- Essential
+	"vim",
+	"vimdoc",
+	"lua",
+	"query",
+
+	-- Actively used languages
+	"python",
+	"go",
+	"javascript",
+	"typescript",
+	"sql",
+	"bash",
+	"c",
+	"rust",
+	"svelte",
+
+	-- Markup/Config
+	"markdown",
+	"markdown_inline",
+	"json",
+	"yaml",
+	"toml",
+	"html",
+	"css",
+
+	-- Git
+	"git_config",
+	"git_rebase",
+	"gitcommit",
+	"gitignore",
+	"gitattributes",
+
+	-- Data/DevOps
+	"csv",
+	"dockerfile",
+	"terraform",
+
+	-- Other
+	"diff",
+	"regex",
+}
+
 return {
 	"nvim-treesitter/nvim-treesitter",
-	branch = "master",
+	branch = "main",
+	lazy = false,
 	build = ":TSUpdate",
 	config = function()
-		local configs = require("nvim-treesitter.configs")
+		local ts = require("nvim-treesitter")
+		ts.setup({})
+		ts.install(parsers)
 
-		configs.setup({
-			ensure_installed = {
-				-- Essential
-				"vim",
-				"vimdoc",
-				"lua",
-				"query",
-
-				-- Actively used languages
-				"python",
-				"go",
-				"javascript",
-				"typescript",
-				"sql",
-				"bash",
-				"c",
-				"rust",
-				"svelte",
-
-				-- Markup/Config
-				"markdown",
-				"json",
-				"yaml",
-				"toml",
-				"html",
-				"css",
-
-				-- Git
-				"git_config",
-				"git_rebase",
-				"gitcommit",
-				"gitignore",
-				"gitattributes",
-
-				-- Data/DevOps
-				"csv",
-				"dockerfile",
-				"terraform",
-
-				-- Note-taking
-				"norg",
-
-				-- Other
-				"diff",
-				"regex",
-			},
-			sync_install = false,
-			auto_install = true,
-			highlight = { enable = true, additional_vim_regex_highlighting = false },
-			indent = { enable = true },
+		-- Enable treesitter highlighting and indentation per buffer
+		vim.api.nvim_create_autocmd("FileType", {
+			group = vim.api.nvim_create_augroup("another-nvim.treesitter", { clear = true }),
+			callback = function(ev)
+				local lang = vim.treesitter.language.get_lang(ev.match)
+				if lang and vim.treesitter.language.add(lang) then
+					vim.treesitter.start(ev.buf, lang)
+					vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				end
+			end,
 		})
 	end,
 }

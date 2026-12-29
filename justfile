@@ -135,7 +135,7 @@ _pkgs_base := "hyprland hyprlock hypridle hyprpaper xdg-desktop-portal-hyprland 
               "waybar swaync hyprlauncher hyprpolkitagent hyprpicker hyprpwcenter hyprshutdown " + \
               "pipewire wireplumber libnotify wl-clipboard " + \
               "easyeffects lsp-plugins-lv2 " + \
-              "kitty wezterm neovim zsh starship " + \
+              "kitty wezterm neovim tree-sitter-cli zsh starship " + \
               "brightnessctl playerctl hyprshot " + \
               "eza jq curl arch-update " + \
               "qt5-wayland qt6-wayland " + \
